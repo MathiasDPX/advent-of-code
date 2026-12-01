@@ -67,7 +67,7 @@ def fmt_time(seconds):
 
 
 def resolve_values(value, min_value=None, max_value=None):
-    if value == "*":
+    if value == "*" or value == "all":
         if min_value is None or max_value is None:
             raise ValueError("'*' requires min_value and max_value")
         return list(range(min_value, max_value + 1))

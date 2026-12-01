@@ -3,14 +3,15 @@ import requests
 import os
 
 SESSION = ""
-YEAR = 2025
+YEAR = 2026
 
 headers = {
     "Cookie": f"session={SESSION}"
 }
 
-for path in glob(f"{YEAR}/[0-2][0-9]"):
-    day = path.split("\\")[-1]
+
+for path in glob(os.path.join(str(YEAR), "[0-2][0-9]")):
+    day = os.path.basename(path)
     if not day.isdigit():
         continue
     
