@@ -3,3 +3,4 @@
 | Day |            Solution            |
 | --- | ------------------------------ |
 |  01 | [Python](/2026/01/solution.py) |
+|  02 | [Python](/2026/02/solution.py) |
