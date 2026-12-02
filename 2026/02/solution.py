@@ -7,6 +7,7 @@ idx = {}
 for i, letter in enumerate(list(ORDER)):
     idx[letter] = i
 
+
 def dist(a, b):
     # Distance from waypoint A to waypoint B
     

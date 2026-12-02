@@ -7,11 +7,13 @@ ids = [int(line) for line in data]
 # Common function for both part
 # Return a sorted list of tuples with (id, frequency)
 def _count_occurences(ids, reverse=False):
-    unique_ids = set(ids)
     occurences = {}
     
-    for unique_id in unique_ids:
-        occurences[unique_id] = ids.count(unique_id)
+    for id in ids:
+        if id in occurences:
+            occurences[id] += 1
+        else:
+            occurences[id] = 1
     
     # Convert occurences {"apples": 3} to a list of set [("apples", 3)] and sort by the key (reverse or not)
     return sorted(occurences.items(), key=lambda x: x[1], reverse=reverse)
