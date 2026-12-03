@@ -1,6 +1,6 @@
 from colorama import Fore, init
-from glob import glob
 import importlib.util
+import shutil
 import time
 import sys
 import os
@@ -51,6 +51,9 @@ def run_solution(year, day):
         raise e
     finally:
         os.chdir(original_cwd)
+        
+    # delete __pycache__ caused by import
+    shutil.rmtree(os.path.join(str(year), day_str, "__pycache__"))
 
     return parts, import_time
 
