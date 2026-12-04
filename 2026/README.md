@@ -5,3 +5,4 @@
 |  01 | [Python](/2026/01/solution.py) |
 |  02 | [Python](/2026/02/solution.py) |
 |  03 | [Python](/2026/03/solution.py) |
+|  04 | [Python](/2026/04/solution.py) |
