@@ -10,6 +10,13 @@ from datetime import datetime
 init()
 
 
+def clear_caches(module):
+    for obj in vars(module).values():
+        cache_clear = getattr(obj, "cache_clear", None)
+        if callable(cache_clear):
+            cache_clear()
+
+
 def run_solution(year, day):
     day_str = f"{day:02d}"
     solution_path = os.path.join(str(year), day_str, "solution.py")
@@ -34,11 +41,11 @@ def run_solution(year, day):
 
         # Run part1
         if hasattr(solution_module, "part1"):
-            parts.append(run_timed(solution_module.part1))
+            parts.append(run_timed(solution_module.part1, clear=lambda: clear_caches(solution_module)))
 
         # Run part2
         if hasattr(solution_module, "part2"):
-            parts.append(run_timed(solution_module.part2))
+            parts.append(run_timed(solution_module.part2, clear=lambda: clear_caches(solution_module)))
 
     finally:
         os.chdir(original_cwd)
@@ -50,11 +57,21 @@ def run_solution(year, day):
     return parts, import_time
 
 
-def run_timed(func, repeat=3):
+def run_timed(func, repeat=3, clear=None):
     # First call is for the answer; the timed runs go through timeit,
     # which disables the GC while measuring. Best of `repeat` wins.
     result = func()
-    best = min(timeit.repeat(func, repeat=repeat, number=1))
+    if clear:
+        clear()
+
+    def run():
+        if clear:
+            clear()
+        return func()
+
+    best = min(timeit.repeat(run, repeat=repeat, number=1))
+    if clear:
+        clear()
     return result, best
 
 
