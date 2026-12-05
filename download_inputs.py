@@ -1,9 +1,12 @@
+# python download_inputs.py 2026 session_cookie
+
 from glob import glob
 import requests
+import sys
 import os
 
-SESSION = ""
-YEAR = 2026
+SESSION = sys.argv[2]
+YEAR = int(sys.argv[1])
 
 headers = {
     "Cookie": f"session={SESSION}"
