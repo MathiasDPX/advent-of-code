@@ -30,15 +30,14 @@ def compute_press(press, n=0):
     return n
 
 def part1():
-    results = []
+    results = set()
     
     for presses in product(buttons, repeat=3):
         n = 0
         for press in presses:
             n = compute_press(press, n)
-            
-        if n not in set(results):
-            results.append(n)
+        
+        results.add(n)
     
     return sum(results)
     

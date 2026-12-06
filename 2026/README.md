@@ -7,3 +7,4 @@
 |  03 | [Python](/2026/03/solution.py) |
 |  04 | [Python](/2026/04/solution.py) |
 |  05 | [Python](/2026/05/solution.py) |
+|  06 | [Python](/2026/06/solution.py) |
