@@ -5,6 +5,11 @@ import requests
 import sys
 import os
 
+if len(sys.argv) != 3:
+    print("Incorrect args")
+    print(f"=> python {sys.argv[0]} [year] [session_cookie]")
+    exit()
+
 SESSION = sys.argv[2]
 YEAR = int(sys.argv[1])
 

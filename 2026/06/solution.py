@@ -1,6 +1,6 @@
 from itertools import combinations
 
-data = open("input.txt", "r").read().split("\n")
+data = open("input.txt", "r").read().strip().split("\n")
 
 connections = {}
 
