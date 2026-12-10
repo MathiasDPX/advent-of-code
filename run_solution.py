@@ -149,7 +149,7 @@ def solution_row(year, day, show_year):
     try:
         parts, import_time = run_solution(year, day)
     except Exception as e:
-        print(f"[{year}/{day:02d}] {Fore.RED}{e}{Fore.RESET}")
+        print(f"|  {day:02d} | {Fore.RED}{e}{Fore.RESET}")
         return None
 
     total = sum(t for _, t in parts) + import_time

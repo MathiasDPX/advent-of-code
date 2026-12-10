@@ -80,7 +80,7 @@ def part1():
                     continue
                     
                 solutions.append([robot, shelter, len(path) - 1])
-                print(f"From {robot} to {shelter} in {len(path) - 1} moves")
+                #print(f"From {robot} to {shelter} in {len(path) - 1} moves")
     
         shortest_paths = None
         for combination in combinations(solutions, len(region.shelters)):
@@ -89,11 +89,9 @@ def part1():
             path_length = sum([solution[2] for solution in combination])
             
             if len(shelters) != len(set(shelters)):
-                print("nuh")
                 continue
             
             if len(robots) != len(set(robots)):
-                print("hun")
                 continue
             
             if shortest_paths is None:
