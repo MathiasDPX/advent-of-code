@@ -11,3 +11,4 @@
 |  07 | [Python](/2026/07/solution.py) |
 |  08 | [Python](/2026/08/solution.py) |
 |  10 | [Python](/2026/10/solution.py) |
+|  11 | [Python](/2026/11/solution.py) |
